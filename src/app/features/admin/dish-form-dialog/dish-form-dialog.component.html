@@ -1,0 +1,107 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-icon">
+      <mat-icon>{{ data.mode === 'create' ? 'add_circle' : 'edit' }}</mat-icon>
+    </div>
+    <h2 mat-dialog-title>
+      {{ data.mode === 'create' ? 'Nouveau Plat' : 'Modifier le Plat' }}
+    </h2>
+    <p class="header-subtitle">
+      {{
+        data.mode === 'create'
+          ? 'Ajoutez un nouveau plat à votre menu.'
+          : 'Modifiez les informations de ce plat.'
+      }}
+    </p>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="dishForm" class="dish-form">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Nom du plat</mat-label>
+        <mat-icon matPrefix>restaurant</mat-icon>
+        <input matInput formControlName="name" placeholder="Ex: Mafé" />
+        @if (dishForm.get('name')?.hasError('required') && dishForm.get('name')?.touched) {
+          <mat-error>Le nom est requis</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea
+          matInput
+          formControlName="description"
+          rows="3"
+          placeholder="Ingrédients, préparation..."
+        ></textarea>
+        @if (
+          dishForm.get('description')?.hasError('required') && dishForm.get('description')?.touched
+        ) {
+          <mat-error>La description est requise</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Prix (FCFA)</mat-label>
+          <mat-icon matPrefix>payments</mat-icon>
+          <input matInput type="number" formControlName="price" min="0" />
+          @if (dishForm.get('price')?.hasError('required') && dishForm.get('price')?.touched) {
+            <mat-error>Requis</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Catégorie</mat-label>
+          <mat-icon matPrefix>category</mat-icon>
+          <mat-select formControlName="category">
+            @for (cat of categories; track cat) {
+              <mat-option [value]="cat">{{ cat }}</mat-option>
+            }
+          </mat-select>
+          @if (
+            dishForm.get('category')?.hasError('required') && dishForm.get('category')?.touched
+          ) {
+            <mat-error>Requise</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>URL de l'image</mat-label>
+        <mat-icon matPrefix>image</mat-icon>
+        <input matInput formControlName="imageUrl" placeholder="https://..." />
+      </mat-form-field>
+
+      <div class="toggles-row">
+        <mat-slide-toggle formControlName="isVegetarian" color="primary">
+          <div class="toggle-label">
+            <mat-icon>eco</mat-icon>
+            Végétarien
+          </div>
+        </mat-slide-toggle>
+
+        <mat-slide-toggle formControlName="isSpicy" color="warn">
+          <div class="toggle-label">
+            <mat-icon>whatshot</mat-icon>
+            Épicé
+          </div>
+        </mat-slide-toggle>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" class="btn-cancel">Annuler</button>
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="onSave()"
+      [disabled]="dishForm.invalid || isLoading()"
+      class="btn-save"
+    >
+      {{ data.mode === 'create' ? 'Créer le plat' : 'Sauvegarder' }}
+    </button>
+  </mat-dialog-actions>
+</div>

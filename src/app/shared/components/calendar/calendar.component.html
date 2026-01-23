@@ -1,0 +1,37 @@
+<div class="calendar">
+  <div class="calendar-header">
+    <button mat-icon-button (click)="previousMonth()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <h3>{{ monthYear() }}</h3>
+    <button mat-icon-button (click)="nextMonth()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+
+  <div class="calendar-weekdays">
+    @for (day of weekdays; track day) {
+      <div class="weekday">{{ day }}</div>
+    }
+  </div>
+
+  <div class="calendar-days">
+    @for (day of calendarDays(); track day.date) {
+      <button
+        class="calendar-day"
+        [class.other-month]="!day.isCurrentMonth"
+        [class.today]="day.isToday"
+        [class.selected]="day.isSelected"
+        [class.available]="day.isAvailable"
+        [class.past]="day.isPast"
+        [disabled]="!day.isAvailable || day.isPast"
+        (click)="selectDate(day.date)"
+      >
+        <span class="day-number">{{ day.dayNumber }}</span>
+        @if (day.hasReservations) {
+          <div class="reservation-indicator"></div>
+        }
+      </button>
+    }
+  </div>
+</div>

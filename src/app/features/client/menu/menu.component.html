@@ -1,0 +1,51 @@
+<div class="menu-page">
+  <div class="container">
+    <header class="menu-header">
+      <button mat-icon-button (click)="goBack()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>{{ category() }}</h1>
+    </header>
+
+    @if (isLoading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+    } @else {
+      @if (dishes().length === 0) {
+        <div class="empty-state">
+          <mat-icon>restaurant_menu</mat-icon>
+          <p>Aucun plat disponible dans cette catégorie pour le moment.</p>
+        </div>
+      } @else {
+        <div class="dishes-grid">
+          @for (dish of dishes(); track dish.id) {
+            <mat-card class="dish-card">
+              <img mat-card-image [src]="dish.imageUrl" [alt]="dish.name" />
+              <mat-card-content>
+                <div class="card-header">
+                  <h3 class="dish-title">{{ dish.name }}</h3>
+                  <span class="dish-price">{{ dish.price }} €</span>
+                </div>
+                <p class="dish-description">{{ dish.description }}</p>
+
+                <div class="dish-tags">
+                  @if (dish.isVegetarian) {
+                    <span class="tag vegetarian" title="Végétarien">
+                      <mat-icon>eco</mat-icon> Végé
+                    </span>
+                  }
+                  @if (dish.isSpicy) {
+                    <span class="tag spicy" title="Épicé">
+                      <mat-icon>whatshot</mat-icon> Épicé
+                    </span>
+                  }
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

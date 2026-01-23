@@ -1,0 +1,120 @@
+/* Dialog container styling */
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 90vh;
+}
+
+.dialog-header {
+  padding: 24px 24px 0 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--background);
+  border-radius: 12px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.header-icon mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-subtitle {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+mat-dialog-content {
+  flex: 1;
+  padding: 0 24px 24px !important;
+}
+
+/* Form Fields */
+.dish-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row mat-form-field {
+  flex: 1;
+}
+
+mat-form-field {
+  margin-bottom: 4px;
+}
+
+/* Toggles */
+.toggles-row {
+  display: flex;
+  gap: 24px;
+  padding: 8px 0;
+  margin-top: 8px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toggle-label mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+}
+
+/* Actions */
+mat-dialog-actions {
+  padding: 16px 24px 24px !important;
+  border-top: 1px solid var(--background);
+}
+
+.btn-cancel {
+  color: var(--text-secondary);
+}
+
+.btn-save {
+  padding: 0 24px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  background-color: var(--primary) !important; /* Ensure primary */
+  color: white !important;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

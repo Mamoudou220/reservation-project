@@ -1,0 +1,73 @@
+<div class="sidebar-container">
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Logo" class="logo-img" />
+      <span class="logo-text">Gwa Douman</span>
+    </div>
+  </div>
+
+  <mat-nav-list class="nav-list">
+    <!-- Links for Admin -->
+    @if (isAdmin()) {
+      <a mat-list-item routerLink="/admin/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Tableau de bord</span>
+      </a>
+      <a mat-list-item routerLink="/admin/planning" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>calendar_month</mat-icon>
+        <span matListItemTitle>Planning</span>
+      </a>
+      <a mat-list-item routerLink="/admin/reservations" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>event_note</mat-icon>
+        <span matListItemTitle>Réservations</span>
+      </a>
+      <a mat-list-item routerLink="/admin/restaurants" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>store</mat-icon>
+        <span matListItemTitle>Restaurants</span>
+      </a>
+      <a mat-list-item routerLink="/admin/dishes" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>restaurant_menu</mat-icon>
+        <span matListItemTitle>Les Plats</span>
+      </a>
+    }
+
+    <!-- Links for Client -->
+    @if (!isAdmin()) {
+      <a
+        mat-list-item
+        routerLink="/client"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Accueil</span>
+      </a>
+      <a mat-list-item routerLink="/client/booking" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>table_restaurant</mat-icon>
+        <span matListItemTitle>Réserver</span>
+      </a>
+      <a mat-list-item routerLink="/client/reservations" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>history</mat-icon>
+        <span matListItemTitle>Mes Réservations</span>
+      </a>
+      <!-- Add more client links here if needed -->
+    }
+
+    <mat-divider class="spacer"></mat-divider>
+
+    <a mat-list-item (click)="logout()" class="logout-link">
+      <mat-icon matListItemIcon>logout</mat-icon>
+      <span matListItemTitle>Déconnexion</span>
+    </a>
+  </mat-nav-list>
+
+  <div class="sidebar-footer" *ngIf="currentUser() as user">
+    <div class="user-info">
+      <div class="user-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</div>
+      <div class="user-details">
+        <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+        <span class="user-role">{{ isAdmin() ? 'Administrateur' : 'Client' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

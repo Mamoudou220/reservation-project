@@ -1,0 +1,149 @@
+<div class="reservations-container">
+  <header class="page-header">
+    <h1>Mes Réservations</h1>
+    <p>Retrouvez l'historique et le statut de vos demandes.</p>
+  </header>
+
+  @if (successMessage()) {
+    <div class="success-message">
+      <mat-icon>check_circle</mat-icon>
+      {{ successMessage() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Chargement de vos réservations...</p>
+    </div>
+  } @else {
+    <mat-tab-group animationDuration="0ms" class="custom-tabs">
+      <!-- Onglet À venir -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">event_upcoming</mat-icon>
+          À venir
+        </ng-template>
+
+        <div class="tab-content">
+          @if (upcomingReservations().length === 0) {
+            <div class="empty-state">
+              <mat-icon class="empty-icon">event_busy</mat-icon>
+              <h3>Aucune réservation à venir</h3>
+              <p>Envie de découvrir de nouvelles saveurs ?</p>
+              <button mat-raised-button color="primary" routerLink="/client/booking">
+                Réserver une table
+              </button>
+            </div>
+          } @else {
+            <div class="reservations-grid">
+              @for (res of upcomingReservations(); track res.id) {
+                <mat-card class="res-card">
+                  <div class="res-status" [class]="getReservationClass(res.status)">
+                    {{ getStatusLabel(res.status) }}
+                  </div>
+
+                  <mat-card-header>
+                    <mat-card-title class="res-title">
+                      <div>
+                        <img
+                          [src]="getRestaurantImage(res.restaurantId)"
+                          alt="Restaurant"
+                          class="res-avatar"
+                        />
+                      </div>
+                      <div>
+                        {{ getRestaurantName(res.restaurantId) }}
+                        <mat-card-subtitle>
+                          {{ getRestaurantAddress(res.restaurantId) }}
+                        </mat-card-subtitle>
+                      </div>
+                    </mat-card-title>
+                  </mat-card-header>
+
+                  <mat-card-content>
+                    <div class="info-row">
+                      <mat-icon>calendar_today</mat-icon>
+                      <span>{{ formatDate(res.date) }}</span>
+                    </div>
+                    <div class="info-row">
+                      <mat-icon>schedule</mat-icon>
+                      <span>{{ res.time }} ({{ res.duration }} min)</span>
+                    </div>
+                    <div class="info-row">
+                      <mat-icon>group</mat-icon>
+                      <span>{{ res.numberOfGuests }} personnes</span>
+                    </div>
+                    @if (res.specialRequests) {
+                      <div class="special-req">
+                        <mat-icon>notes</mat-icon>
+                        <span>"{{ res.specialRequests }}"</span>
+                      </div>
+                    }
+                  </mat-card-content>
+
+                  <mat-card-actions align="end">
+                    @if (canCancelReservation(res)) {
+                      <button
+                        mat-button
+                        color="warn"
+                        (click)="cancelReservation(res.id!)"
+                        [disabled]="isCancelling()"
+                      >
+                        Annuler
+                      </button>
+                    }
+                    <button
+                      mat-stroked-button
+                      color="primary"
+                      [routerLink]="['/client/booking', res.restaurantId]"
+                      [queryParams]="{ edit: res.id }"
+                    >
+                      Modifier
+                    </button>
+                  </mat-card-actions>
+                </mat-card>
+              }
+            </div>
+          }
+        </div>
+      </mat-tab>
+
+      <!-- Onglet Historique / Annulées -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">history</mat-icon>
+          Historique
+        </ng-template>
+
+        <div class="tab-content">
+          @if (pastReservations().length === 0) {
+            <div class="empty-state">
+              <mat-icon class="empty-icon">history</mat-icon>
+              <h3>Aucun historique</h3>
+              <p>Vos anciennes réservations apparaîtront ici.</p>
+            </div>
+          } @else {
+            <div class="reservations-list">
+              @for (res of pastReservations(); track res.id) {
+                <div class="history-item">
+                  <div class="history-date">
+                    <span class="day">{{ res.date | date: 'dd' }}</span>
+                    <span class="month">{{ res.date | date: 'MMM' }}</span>
+                  </div>
+                  <div class="history-details">
+                    <h4>{{ getRestaurantName(res.restaurantId) }}</h4>
+                    <p>{{ res.numberOfGuests }} pers. • {{ res.time }}</p>
+                  </div>
+                  <div class="history-status" [class]="getReservationClass(res.status)">
+                    {{ getStatusLabel(res.status) }}
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  }
+</div>

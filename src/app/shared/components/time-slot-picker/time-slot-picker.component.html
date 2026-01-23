@@ -1,0 +1,55 @@
+<div class="time-slot-picker">
+  <div class="section-title">
+    <mat-icon>schedule</mat-icon>
+    <h4>Choisissez votre heure d'arrivée</h4>
+  </div>
+
+  @if (timeSlots.length === 0) {
+    <div class="no-slots">
+      <mat-icon>event_busy</mat-icon>
+      <p>Aucun créneau disponible pour cette date.</p>
+      <span class="sub-text">Veuillez choisir un autre jour.</span>
+    </div>
+  } @else {
+    <div class="slots-container">
+      <div class="time-slots-grid">
+        @for (slot of timeSlots; track slot.time) {
+          <div
+            class="time-slot"
+            [class.selected]="selectedTime === slot.time"
+            [class.unavailable]="!slot.available"
+            (click)="slot.available && selectTime(slot.time)"
+          >
+            <span class="time">{{ slot.time }}</span>
+            @if (slot.available) {
+              <span class="status-dot"></span>
+            } @else {
+              <span class="status-text">Complet</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (selectedTime) {
+    <div class="duration-section">
+      <div class="section-title">
+        <mat-icon>hourglass_empty</mat-icon>
+        <h4>Durée souhaitée</h4>
+      </div>
+
+      <div class="duration-options">
+        @for (duration of availableDurations; track duration.value) {
+          <button
+            class="duration-chip"
+            [class.selected]="selectedDuration === duration.value"
+            (click)="selectDuration(duration.value)"
+          >
+            {{ duration.label }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

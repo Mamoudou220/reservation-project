@@ -1,0 +1,188 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="header-icon">
+      <mat-icon>{{ data.mode === 'create' ? 'add_business' : 'edit_location_alt' }}</mat-icon>
+    </div>
+    <h2 mat-dialog-title>
+      {{ data.mode === 'create' ? 'Nouveau Restaurant' : 'Modifier le Restaurant' }}
+    </h2>
+    <p class="header-subtitle">
+      {{
+        data.mode === 'create'
+          ? 'Remplissez les informations pour créer un nouvel établissement.'
+          : 'Mettez à jour les informations de cet établissement.'
+      }}
+    </p>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="restaurantForm" class="restaurant-form">
+      <mat-tab-group animationDuration="0ms" class="custom-tabs">
+        <!-- Informations générales -->
+        <mat-tab>
+          <ng-template mat-tab-label>
+            <mat-icon class="tab-icon">info</mat-icon>
+            Informations
+          </ng-template>
+
+          <div class="tab-content">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Nom du restaurant</mat-label>
+              <mat-icon matPrefix>store</mat-icon>
+              <input matInput formControlName="name" placeholder="Ex: Gwa Douman" />
+              @if (
+                restaurantForm.get('name')?.hasError('required') &&
+                restaurantForm.get('name')?.touched
+              ) {
+                <mat-error>Le nom est requis</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Adresse</mat-label>
+              <mat-icon matPrefix>place</mat-icon>
+              <textarea
+                matInput
+                formControlName="address"
+                rows="2"
+                placeholder="Adresse complète"
+              ></textarea>
+              @if (
+                restaurantForm.get('address')?.hasError('required') &&
+                restaurantForm.get('address')?.touched
+              ) {
+                <mat-error>L'adresse est requise</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Téléphone</mat-label>
+                <mat-icon matPrefix>phone</mat-icon>
+                <input matInput formControlName="phone" placeholder="Ex: +223 70 00 00 00" />
+                @if (
+                  restaurantForm.get('phone')?.hasError('required') &&
+                  restaurantForm.get('phone')?.touched
+                ) {
+                  <mat-error>Requis</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <mat-icon matPrefix>email</mat-icon>
+                <input matInput type="email" formControlName="email" placeholder="contact@..." />
+                @if (
+                  restaurantForm.get('email')?.hasError('required') &&
+                  restaurantForm.get('email')?.touched
+                ) {
+                  <mat-error>Requis</mat-error>
+                }
+                @if (
+                  restaurantForm.get('email')?.hasError('email') &&
+                  restaurantForm.get('email')?.touched
+                ) {
+                  <mat-error>Invalide</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Description</mat-label>
+              <mat-icon matPrefix>description</mat-icon>
+              <textarea
+                matInput
+                formControlName="description"
+                rows="3"
+                placeholder="Description du restaurant..."
+              ></textarea>
+              @if (
+                restaurantForm.get('description')?.hasError('required') &&
+                restaurantForm.get('description')?.touched
+              ) {
+                <mat-error>La description est requise</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Capacité</mat-label>
+                <mat-icon matPrefix>group</mat-icon>
+                <input matInput type="number" formControlName="capacity" min="1" />
+                <span matSuffix>pers.</span>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Tables</mat-label>
+                <mat-icon matPrefix>table_restaurant</mat-icon>
+                <input matInput type="number" formControlName="numberOfTables" min="1" />
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>URL de l'image</mat-label>
+              <mat-icon matPrefix>image</mat-icon>
+              <input matInput formControlName="imageUrl" placeholder="https://..." />
+            </mat-form-field>
+          </div>
+        </mat-tab>
+
+        <!-- Horaires d'ouverture -->
+        <mat-tab>
+          <ng-template mat-tab-label>
+            <mat-icon class="tab-icon">schedule</mat-icon>
+            Horaires
+          </ng-template>
+
+          <div class="tab-content">
+            <div class="opening-hours" formGroupName="openingHours">
+              @for (day of daysOfWeek; track day.key) {
+                <div
+                  class="day-schedule"
+                  [class.closed-day]="
+                    restaurantForm.get('openingHours.' + day.key + '.closed')?.value
+                  "
+                  [formGroupName]="day.key"
+                >
+                  <div class="day-label">
+                    <span class="day-name">{{ day.label }}</span>
+                    <mat-checkbox formControlName="closed" color="primary">Fermé</mat-checkbox>
+                  </div>
+
+                  @if (!restaurantForm.get('openingHours.' + day.key + '.closed')?.value) {
+                    <div class="time-inputs">
+                      <div class="time-field">
+                        <label>Ouverture</label>
+                        <input type="time" formControlName="open" class="native-time-input" />
+                      </div>
+                      <span class="separator">-</span>
+                      <div class="time-field">
+                        <label>Fermeture</label>
+                        <input type="time" formControlName="close" class="native-time-input" />
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="closed-label">Fermé toute la journée</div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" class="btn-cancel">Annuler</button>
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="onSave()"
+      [disabled]="restaurantForm.invalid || isLoading()"
+      class="btn-save"
+    >
+      {{ data.mode === 'create' ? 'Créer le restaurant' : 'Sauvegarder les modifications' }}
+    </button>
+  </mat-dialog-actions>
+</div>

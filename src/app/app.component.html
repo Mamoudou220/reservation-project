@@ -1,0 +1,127 @@
+<!-- Application de Réservation de Restaurant -->
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>🍽️ Gestion Restaurant</h1>
+        <p>Application de réservation de restaurant</p>
+      </div>
+
+      <nav class="header-nav">
+        <a routerLink="/client/restaurants" routerLinkActive="active" class="nav-link">
+          👤 Espace Client
+        </a>
+        <a routerLink="/admin/restaurants" routerLinkActive="active" class="nav-link">
+          🧑‍💼 Espace Admin
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
+</div>
+
+<style>
+  :host {
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif,
+      'Apple Color Emoji',
+      'Segoe UI Emoji',
+      'Segoe UI Symbol';
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .app-container {
+    min-height: 100vh;
+    background: var(--background);
+  }
+
+  .app-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header-title h1 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .header-title p {
+    margin: 0.5rem 0 0 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .nav-link {
+    padding: 0.75rem 1.5rem;
+    background: var(--surface);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    background: var(--background);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+  }
+
+  .nav-link.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary-darker);
+  }
+
+  .app-main {
+    min-height: calc(100vh - 120px);
+  }
+
+  @media (max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .header-nav {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .nav-link {
+      flex: 1;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+<div class="container" data-aos="fade-up">
+  <div class="profile-header">
+    <h1>Mon Profil</h1>
+    <p>Gérez vos informations personnelles</p>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">
+      <div class="avatar-circle">
+        {{ currentUser()?.firstName?.charAt(0) }}{{ currentUser()?.lastName?.charAt(0) }}
+      </div>
+      <div class="user-identity">
+        <h2>{{ currentUser()?.firstName }} {{ currentUser()?.lastName }}</h2>
+        <span class="role-badge">Client</span>
+      </div>
+    </div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Prénom</mat-label>
+          <input matInput formControlName="firstName" [readonly]="!isEditing()" />
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="profileForm.get('firstName')?.hasError('required')">
+            Le prénom est requis
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nom</mat-label>
+          <input matInput formControlName="lastName" [readonly]="!isEditing()" />
+          <mat-icon matSuffix>person_outline</mat-icon>
+          <mat-error *ngIf="profileForm.get('lastName')?.hasError('required')">
+            Le nom est requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" readonly />
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-hint>L'adresse email ne peut pas être modifiée</mat-hint>
+      </mat-form-field>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" (click)="toggleEdit()" *ngIf="!isEditing()">
+          <mat-icon>edit</mat-icon> Modifier
+        </button>
+
+        <div class="edit-actions" *ngIf="isEditing()">
+          <button type="button" class="btn-secondary" (click)="toggleEdit()">Annuler</button>
+          <button type="submit" class="btn-primary" [disabled]="profileForm.invalid || isLoading()">
+            <span *ngIf="!isLoading()">Enregistrer</span>
+            <mat-spinner diameter="20" *ngIf="isLoading()"></mat-spinner>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

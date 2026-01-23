@@ -1,0 +1,115 @@
+<div class="admin-page">
+  <div class="container">
+    <header class="page-header">
+      <div class="header-content">
+        <h1>Gestion des Restaurants</h1>
+        <p>Gérez vos établissements, leurs informations et leur disponibilité.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" routerLink="/admin">
+          <mat-icon>arrow_back</mat-icon>
+          Retour
+        </button>
+        <button class="btn-primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          Nouveau Restaurant
+        </button>
+      </div>
+    </header>
+
+    @if (restaurantService.isLoading()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Chargement des restaurants...</p>
+      </div>
+    } @else {
+      @if (restaurantService.error()) {
+        <div class="error-alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ restaurantService.error() }}</span>
+        </div>
+      }
+
+      @if (restaurantService.restaurants().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">
+            <mat-icon>storefont</mat-icon>
+          </div>
+          <h2>Aucun restaurant</h2>
+          <p>Commencez par ajouter votre premier établissement.</p>
+          <button class="btn-primary" (click)="openCreateDialog()">Créer un restaurant</button>
+        </div>
+      } @else {
+        <div class="restaurants-grid">
+          @for (restaurant of restaurantService.restaurants(); track restaurant.id) {
+            <div class="restaurant-card">
+              @if (restaurant.imageUrl) {
+                <div class="card-image">
+                  <img [src]="restaurant.imageUrl" [alt]="restaurant.name" />
+                </div>
+              } @else {
+                <div class="card-image-placeholder">
+                  <mat-icon>store</mat-icon>
+                </div>
+              }
+
+              <div class="card-content">
+                <div class="card-header">
+                  <div>
+                    <h3>{{ restaurant.name }}</h3>
+                    <div class="restaurant-address">
+                      <mat-icon>place</mat-icon>
+                      {{ restaurant.address }}
+                    </div>
+                  </div>
+                  <mat-slide-toggle
+                    [checked]="restaurant.isActive"
+                    (toggleChange)="onToggleChange(restaurant.id!, $event)"
+                    [disabled]="restaurantService.isLoading()"
+                    color="primary"
+                    matTooltip="Activer/Désactiver"
+                  >
+                  </mat-slide-toggle>
+                </div>
+
+                <div class="restaurant-stats">
+                  <div class="stat-item" matTooltip="Capacité">
+                    <mat-icon>group</mat-icon>
+                    <span>{{ restaurant.capacity }} pers.</span>
+                  </div>
+                  <div class="stat-item" matTooltip="Tables">
+                    <mat-icon>table_restaurant</mat-icon>
+                    <span>{{ restaurant.numberOfTables }} tables</span>
+                  </div>
+                  <div class="stat-item" matTooltip="Téléphone">
+                    <mat-icon>phone</mat-icon>
+                    <span>{{ restaurant.phone }}</span>
+                  </div>
+                </div>
+
+                <p class="description">{{ restaurant.description }}</p>
+
+                <div class="card-actions">
+                  <button
+                    class="btn-icon edit"
+                    (click)="openEditDialog(restaurant)"
+                    matTooltip="Modifier"
+                  >
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button
+                    class="btn-icon delete"
+                    (click)="deleteRestaurant(restaurant)"
+                    matTooltip="Supprimer"
+                  >
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

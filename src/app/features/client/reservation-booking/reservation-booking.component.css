@@ -1,0 +1,231 @@
+.booking-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Header */
+.booking-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.restaurant-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--background);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.booking-header h1 {
+  font-size: 2.5rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 0.5rem;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.address mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+}
+
+/* Card & Stepper */
+.booking-card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.step-content {
+  min-height: 400px;
+  padding: 2rem;
+}
+
+.step-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.step-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+/* Selection Preview */
+.selection-preview {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--primary-lighter);
+  border: 1px solid var(--primary-lighter);
+  border-radius: 8px;
+  color: var(--primary-darker);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 500;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Actions */
+.step-actions {
+  padding: 1.5rem 2rem;
+  background: var(--background);
+  border-top: 1px solid var(--text-disabled);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.next-btn {
+  padding: 0 24px !important;
+}
+
+/* Form Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Ticket Style Summary */
+.ticket-summary {
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.ticket-header {
+  background: var(--text-primary); /* Dark for ticket header */
+  color: var(--surface);
+  padding: 1.5rem;
+  border-radius: 11px 11px 0 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticket-label {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.ticket-id {
+  opacity: 0.7;
+  font-family: monospace;
+}
+
+.ticket-body {
+  padding: 2rem;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.ticket-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-item.right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.ticket-item.full {
+  margin-top: 1rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-hint);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sub-value {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.ticket-divider {
+  height: 1px;
+  background: #eee;
+  margin: 1.5rem 0;
+  border-top: 1px dashed #ccc; /* Perforation look */
+}
+
+/* Ticket Holes */
+.ticket-footer {
+  position: relative;
+  height: 20px;
+  background: var(--text-primary);
+  border-radius: 0 0 11px 11px;
+  margin-top: -1px; /* overlap border */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .booking-container {
+    padding: 1rem;
+  }
+
+  .step-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .booking-header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

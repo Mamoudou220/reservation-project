@@ -1,0 +1,104 @@
+<div class="admin-page">
+  <div class="container">
+    <header class="page-header">
+      <div class="header-content">
+        <h1>Gestion des Plats</h1>
+        <p>Gérez le menu de votre restaurant, les prix et les catégories.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" routerLink="/admin">
+          <mat-icon>arrow_back</mat-icon>
+          Retour
+        </button>
+        <button class="btn-primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          Nouveau Plat
+        </button>
+      </div>
+    </header>
+
+    <div class="filters-bar">
+      @for (cat of categories; track cat.id) {
+        <button
+          class="filter-chip"
+          [class.active]="selectedCategory() === cat.id"
+          (click)="filterByCategory(cat.id)"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Chargement du menu...</p>
+      </div>
+    } @else if (filteredDishes().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">
+          <mat-icon>restaurant_menu</mat-icon>
+        </div>
+        <h3>Aucun plat trouvé</h3>
+        <p>Il n'y a pas de plats dans cette catégorie.</p>
+        @if (selectedCategory() === 'all') {
+          <button class="btn-primary" (click)="openCreateDialog()">Créer un plat</button>
+        }
+      </div>
+    } @else {
+      <div class="dishes-grid">
+        @for (dish of filteredDishes(); track dish.id) {
+          <div class="dish-card">
+            <div class="dish-image">
+              @if (dish.imageUrl) {
+                <img [src]="dish.imageUrl" [alt]="dish.name" />
+              } @else {
+                <div class="placeholder-image">
+                  <mat-icon>restaurant</mat-icon>
+                </div>
+              }
+              <div class="price-tag">{{ dish.price | currency: 'XOF' : 'symbol' : '1.0-0' }}</div>
+            </div>
+
+            <div class="dish-content">
+              <div class="dish-header">
+                <h3>{{ dish.name }}</h3>
+                <span class="category-badge">{{ dish.category }}</span>
+              </div>
+
+              <p class="description">{{ dish.description }}</p>
+
+              <div class="dish-footer">
+                <div class="tags">
+                  @if (dish.isVegetarian) {
+                    <span class="tag vegetarian" matTooltip="Végétarien">
+                      <mat-icon>eco</mat-icon>
+                    </span>
+                  }
+                  @if (dish.isSpicy) {
+                    <span class="tag spicy" matTooltip="Épicé">
+                      <mat-icon>whatshot</mat-icon>
+                    </span>
+                  }
+                </div>
+
+                <div class="actions">
+                  <button
+                    class="btn-icon edit"
+                    (click)="openEditDialog(dish)"
+                    matTooltip="Modifier"
+                  >
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button class="btn-icon delete" (click)="deleteDish(dish)" matTooltip="Supprimer">
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

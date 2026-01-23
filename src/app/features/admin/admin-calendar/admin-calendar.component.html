@@ -1,0 +1,110 @@
+<div class="calendar-container">
+  <header class="calendar-header">
+    <div class="header-left">
+      <h1>Planning</h1>
+      <p>Visualisez les réservations</p>
+    </div>
+
+    <div class="header-controls">
+      <mat-form-field appearance="outline" class="restaurant-select">
+        <mat-label>Restaurant</mat-label>
+        <mat-select
+          [ngModel]="selectedRestaurantId()"
+          (ngModelChange)="selectedRestaurantId.set($event)"
+        >
+          @for (restaurant of restaurants(); track restaurant.id) {
+            <mat-option [value]="restaurant.id">{{ restaurant.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="view-switcher">
+        <button mat-button [class.active]="viewMode() === 'day'" (click)="setViewMode('day')">
+          Jour
+        </button>
+        <button mat-button [class.active]="viewMode() === 'week'" (click)="setViewMode('week')">
+          Semaine
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="calendar-nav">
+    <button mat-icon-button (click)="navigate('prev')">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <div class="current-date">
+      @if (viewMode() === 'day') {
+        <h2>{{ getFormattedDate() | titlecase }}</h2>
+      } @else {
+        <h2>{{ getFormattedWeek() }}</h2>
+      }
+    </div>
+
+    <button mat-icon-button (click)="navigate('next')">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <button mat-stroked-button (click)="navigate('today')" class="today-btn">Aujourd'hui</button>
+  </div>
+
+  <div class="calendar-grid-wrapper">
+    <!-- Day View -->
+    @if (viewMode() === 'day') {
+      <div class="day-view">
+        @for (slot of timeSlots(); track slot) {
+          <div class="time-row">
+            <div class="time-label">{{ slot }}</div>
+            <div class="time-content">
+              @for (res of getDayReservations(currentDate(), slot); track res.id) {
+                <div
+                  class="res-block"
+                  [class.confirmed]="res.status === 'confirmed'"
+                  [matTooltip]="res.numberOfGuests + ' pers - ' + res.customerName"
+                >
+                  <span class="res-time">{{ res.time }}</span>
+                  <span class="res-name">{{ res.customerName }}</span>
+                  <span class="res-guests">({{ res.numberOfGuests }}p)</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Week View -->
+    @if (viewMode() === 'week') {
+      <div class="week-view">
+        <div class="week-header">
+          @for (day of weekDays(); track day) {
+            <div
+              class="day-col-header"
+              [class.today]="day.toDateString() === currentDate().toDateString()"
+            >
+              <span class="day-name">{{ day | date: 'EEE' : '' : 'fr' }}</span>
+              <span class="day-num">{{ day | date: 'd' }}</span>
+            </div>
+          }
+        </div>
+        <div class="week-body">
+          @for (day of weekDays(); track day) {
+            <div class="day-col">
+              @for (res of getDayReservations(day); track res.id) {
+                <div
+                  class="week-res-card"
+                  [class.confirmed]="res.status === 'confirmed'"
+                  [matTooltip]="res.time + ' - ' + res.customerName"
+                >
+                  <span class="time">{{ res.time }}</span>
+                  <span class="guests">{{ res.numberOfGuests }}p</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

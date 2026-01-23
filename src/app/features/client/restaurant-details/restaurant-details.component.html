@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="loading" *ngIf="isLoading()">
+    <p>Chargement du restaurant...</p>
+  </div>
+
+  <div class="restaurant-details" *ngIf="!isLoading() && restaurant()">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">← Retour</button>
+      <h1>{{ restaurant()?.name }}</h1>
+    </div>
+
+    <div class="content">
+      <div class="info-section">
+        <h2>Informations</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <strong>Description:</strong>
+            <p>{{ restaurant()?.description }}</p>
+          </div>
+          <div class="info-item">
+            <strong>Adresse:</strong>
+            <p>{{ restaurant()?.address }}</p>
+          </div>
+          <div class="info-item">
+            <strong>Téléphone:</strong>
+            <p>{{ restaurant()?.phone }}</p>
+          </div>
+          <div class="info-item">
+            <strong>Email:</strong>
+            <p>{{ restaurant()?.email }}</p>
+          </div>
+          <div class="info-item">
+            <strong>Nombre de tables:</strong>
+            <p>{{ restaurant()?.numberOfTables }}</p>
+          </div>
+          <div class="info-item">
+            <strong>Capacité maximale:</strong>
+            <p>{{ restaurant()?.capacity }} personnes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hours-section">
+        <h2>Horaires d'ouverture</h2>
+        <div class="hours-grid">
+          <div class="day-hours" *ngFor="let day of getDaysOfWeek()">
+            <span class="day">{{ day.label }}:</span>
+            <span class="hours" [class.closed]="day.schedule.closed">
+              {{ !day.schedule.closed ? day.schedule.open + ' - ' + day.schedule.close : 'Fermé' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          class="btn-primary"
+          [disabled]="!restaurant()?.isActive"
+          (click)="makeReservation()"
+        >
+          {{ restaurant()?.isActive ? 'Réserver une table' : 'Restaurant fermé' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="error-state" *ngIf="!isLoading() && !restaurant()">
+    <h2>Restaurant non trouvé</h2>
+    <p>Le restaurant que vous recherchez n'existe pas ou n'est plus disponible.</p>
+    <button class="btn-secondary" (click)="goBack()">Retour à la liste</button>
+  </div>
+</div>

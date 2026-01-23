@@ -1,0 +1,63 @@
+<div class="dashboard-container">
+  <header class="dashboard-header" data-aos="fade-down">
+    <div class="welcome-text">
+      <h1>Bonjour, {{ currentUser()?.firstName }}</h1>
+      <p>Heureux de vous revoir. Que souhaitez-vous faire aujourd'hui ?</p>
+    </div>
+    <!-- Removed debug button for production look -->
+  </header>
+
+  <div class="dashboard-grid">
+    <!-- Restaurants Loop -->
+    <!-- Quick Booking Card -->
+    <div
+      class="action-card booking-card"
+      routerLink="/client/booking"
+      data-aos="fade-up"
+      data-aos-delay="100"
+    >
+      <div class="card-icon">
+        <mat-icon>event_available</mat-icon>
+      </div>
+      <div class="card-content">
+        <h3>Nouvelle Réservation</h3>
+        <p>Réservez une table dans l'un de nos restaurants.</p>
+        <span class="card-link">Réserver <mat-icon>arrow_forward</mat-icon></span>
+      </div>
+    </div>
+
+    <!-- My Reservations Card -->
+    <div
+      class="action-card reservations-card"
+      routerLink="/client/reservations"
+      data-aos="fade-up"
+      data-aos-delay="200"
+    >
+      <div class="card-icon">
+        <mat-icon>calendar_today</mat-icon>
+      </div>
+      <div class="card-content">
+        <h3>Mes Réservations</h3>
+        <p>Consultez et gérez vos visites à venir.</p>
+        <span class="card-link">Gérer <mat-icon>arrow_forward</mat-icon></span>
+      </div>
+    </div>
+
+    <!-- Profile Card -->
+    <div
+      class="action-card profile-card"
+      routerLink="/client/profile"
+      data-aos="fade-up"
+      data-aos-delay="300"
+    >
+      <div class="card-icon">
+        <mat-icon>person_outline</mat-icon>
+      </div>
+      <div class="card-content">
+        <h3>Mon Profil</h3>
+        <p>Mettez à jour vos préférences et coordonnées.</p>
+        <span class="card-link">Modifier <mat-icon>arrow_forward</mat-icon></span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="selection-container">
+  <div class="header">
+    <h1>Choisissez votre restaurant</h1>
+    <p>Sélectionnez le restaurant où vous souhaitez réserver une table.</p>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading()">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Chargement des restaurants...</p>
+  </div>
+
+  <div class="restaurants-grid" *ngIf="!isLoading()">
+    @for (restaurant of activeRestaurants(); track restaurant.id) {
+      <div class="restaurant-card">
+        <div class="card-image">
+          @if (restaurant.imageUrl) {
+            <img [src]="restaurant.imageUrl" [alt]="restaurant.name" class="restaurant-img" />
+          } @else {
+            <div class="placeholder-img">
+              <mat-icon>restaurant</mat-icon>
+            </div>
+          }
+        </div>
+        <div class="card-content">
+          <h3>{{ restaurant.name }}</h3>
+          <p class="description">
+            {{ restaurant.description || 'Une expérience culinaire unique.' }}
+          </p>
+
+          <div class="card-info">
+            <div class="info-item">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ restaurant.address || 'Bamako' }}</span>
+            </div>
+            <div class="info-item">
+              <mat-icon>phone</mat-icon>
+              <span>{{ restaurant.phone }}</span>
+            </div>
+          </div>
+
+          <button mat-flat-button color="primary" [routerLink]="['/client/booking', restaurant.id]">
+            Choisir ce restaurant
+          </button>
+        </div>
+      </div>
+    }
+
+    <div class="empty-state" *ngIf="activeRestaurants().length === 0">
+      <mat-icon>store_off</mat-icon>
+      <p>Aucun restaurant disponible pour le moment.</p>
+    </div>
+  </div>
+</div>

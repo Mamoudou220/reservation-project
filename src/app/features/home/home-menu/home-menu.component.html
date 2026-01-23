@@ -1,0 +1,28 @@
+<section class="menu-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Notre Carte</h2>
+      <p>Découvrez nos spécialités culinaires</p>
+    </div>
+
+    <div class="menu-grid">
+      @for (category of categories(); track category.name) {
+        <div class="menu-card">
+          <div class="card-image-wrapper">
+            <img [src]="category.image" [alt]="category.name" class="card-image" />
+          </div>
+          <div class="card-content">
+            <h3>{{ category.name }}</h3>
+            <p class="card-description">{{ category.description }}</p>
+            <div class="card-actions">
+              <button mat-stroked-button class="explore-btn" (click)="viewCategory(category.name)">
+                Voir les plats
+                <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,125 @@
+.sidebar-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border-right: 1px solid var(--text-disabled);
+  width: 260px;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--background);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-img {
+  height: 32px;
+  width: auto;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.nav-list {
+  flex: 1;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  overflow-y: auto;
+}
+
+.nav-list a.mat-list-item {
+  color: var(--text-secondary);
+  border-radius: 0 24px 24px 0;
+  margin-right: 1rem;
+  transition: all 0.2s ease;
+}
+
+.nav-list a.mat-list-item:hover {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+.nav-list a.active-link {
+  color: var(--primary);
+  background-color: var(--primary-lighter) !important;
+}
+
+.nav-list a.active-link mat-icon {
+  color: var(--primary);
+}
+
+.spacer {
+  margin: 1rem 0;
+}
+
+.logout-link {
+  color: var(--warn) !important;
+}
+
+.logout-link:hover {
+  background-color: #ffebee !important; /* Light red */
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--background);
+  background-color: var(--background);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-darker));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}

@@ -1,0 +1,145 @@
+.calendar {
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--background);
+  border-bottom: 1px solid var(--text-disabled);
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--background);
+}
+
+.weekday {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--text-disabled);
+}
+
+.weekday:last-child {
+  border-right: none;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  border: none;
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-right: 1px solid var(--text-disabled);
+  border-bottom: 1px solid var(--text-disabled);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+}
+
+.calendar-day:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-day:hover:not(:disabled) {
+  background: var(--primary-lighter);
+}
+
+.calendar-day.other-month {
+  color: var(--text-disabled);
+  background: var(--background);
+}
+
+.calendar-day.today {
+  background: var(--primary-lighter);
+  font-weight: 600;
+}
+
+.calendar-day.selected {
+  background: var(--primary);
+  color: white;
+}
+
+.calendar-day.available {
+  background: #f0fdf4; /* Light green, maybe keep semantic or var(--surface) */
+}
+
+.calendar-day.past {
+  color: var(--text-disabled);
+  background: var(--background);
+  cursor: not-allowed;
+}
+
+.calendar-day:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.day-number {
+  font-size: 0.875rem;
+}
+
+.reservation-indicator {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+.calendar-day.selected .reservation-indicator {
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .calendar-header {
+    padding: 12px;
+  }
+
+  .calendar-header h3 {
+    font-size: 1rem;
+  }
+
+  .weekday {
+    padding: 8px 1px;
+    font-size: 0.75rem;
+    overflow: hidden;
+  }
+
+  .calendar-day {
+    min-height: 40px;
+  }
+
+  .day-number {
+    font-size: 0.75rem;
+  }
+
+  .reservation-indicator {
+    width: 4px;
+    height: 4px;
+  }
+}

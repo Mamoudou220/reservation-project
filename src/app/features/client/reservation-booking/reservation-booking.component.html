@@ -1,0 +1,248 @@
+<div class="booking-container">
+  @if (restaurant()) {
+    <header class="booking-header">
+      <div class="restaurant-badge">Réservation</div>
+      <h1>{{ restaurant()?.name }}</h1>
+      <p class="address"><mat-icon>place</mat-icon> {{ restaurant()?.address }}</p>
+    </header>
+
+    <div class="booking-card">
+      <mat-stepper
+        [linear]="true"
+        [orientation]="isMobile() ? 'vertical' : 'horizontal'"
+        #stepper
+        class="custom-stepper"
+      >
+        <!-- Étape 1: Sélection de la date -->
+        <mat-step [stepControl]="dateFormGroup" label="Date">
+          <div class="step-content">
+            <h3>Quelle date vous convient ?</h3>
+            <p class="step-subtitle">Sélectionnez le jour de votre venue.</p>
+
+            <div class="calendar-wrapper">
+              <app-calendar
+                [selectedDate]="selectedDate()"
+                [availableDates]="availableDates()"
+                [reservationDates]="reservationDates()"
+                [minDate]="minDate"
+                (dateSelected)="onDateSelected($event)"
+              >
+              </app-calendar>
+            </div>
+
+            @if (selectedDate()) {
+              <div class="selection-preview">
+                <mat-icon>event</mat-icon>
+                <span>{{ formatDate(selectedDate()!) }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="step-actions">
+            <button
+              mat-flat-button
+              color="primary"
+              [disabled]="!selectedDate()"
+              (click)="loadTimeSlots(); stepper.next()"
+              class="next-btn"
+            >
+              Suivant <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </mat-step>
+
+        <!-- Étape 2: Sélection de l'heure -->
+        <mat-step [stepControl]="timeFormGroup" label="Heure">
+          <div class="step-content">
+            <h3>À quelle heure ?</h3>
+            <p class="step-subtitle">Choisissez votre créneau horaire.</p>
+            <app-time-slot-picker
+              [timeSlots]="timeSlots()"
+              [selectedTime]="selectedTime()"
+              [selectedDuration]="selectedDuration()"
+              (timeSelected)="onTimeSelected($event)"
+              (durationSelected)="onDurationSelected($event)"
+            >
+            </app-time-slot-picker>
+
+            @if (selectedTime() && selectedDuration()) {
+              <div class="selection-preview">
+                <mat-icon>schedule</mat-icon>
+                <span>{{ selectedTime() }} ({{ selectedDuration() }} min)</span>
+              </div>
+            }
+          </div>
+
+          <div class="step-actions">
+            <button mat-stroked-button (click)="stepper.previous()">Retour</button>
+            <button
+              mat-flat-button
+              color="primary"
+              [disabled]="!selectedTime() || !selectedDuration()"
+              (click)="stepper.next()"
+              class="next-btn"
+            >
+              Suivant <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </mat-step>
+
+        <!-- Étape 3: Informations client -->
+        <mat-step [stepControl]="customerFormGroup" label="Coordonnées">
+          <form [formGroup]="customerFormGroup">
+            <div class="step-content">
+              <h3>Vos coordonnées</h3>
+              <p class="step-subtitle">Afin de confirmer votre réservation.</p>
+
+              <div class="form-grid">
+                <div class="form-section">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nom complet</mat-label>
+                    <mat-icon matPrefix>person</mat-icon>
+                    <input matInput formControlName="customerName" placeholder="Votre nom" />
+                    @if (customerFormGroup.get('customerName')?.hasError('required')) {
+                      <mat-error>Requis</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nombre de convives</mat-label>
+                    <mat-icon matPrefix>group</mat-icon>
+                    <mat-select formControlName="numberOfGuests">
+                      @for (num of guestOptions; track num) {
+                        <mat-option [value]="num"
+                          >{{ num }} personne{{ num > 1 ? 's' : '' }}</mat-option
+                        >
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="form-section">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email</mat-label>
+                    <mat-icon matPrefix>email</mat-icon>
+                    <input
+                      matInput
+                      type="email"
+                      formControlName="customerEmail"
+                      placeholder="Votre email"
+                    />
+                    @if (customerFormGroup.get('customerEmail')?.hasError('required')) {
+                      <mat-error>Requis</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Téléphone</mat-label>
+                    <mat-icon matPrefix>phone</mat-icon>
+                    <input matInput formControlName="customerPhone" placeholder="Votre téléphone" />
+                    @if (customerFormGroup.get('customerPhone')?.hasError('required')) {
+                      <mat-error>Requis</mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width special-req">
+                <mat-label>Demandes spéciales (Allergies, anniversaire...)</mat-label>
+                <textarea matInput formControlName="specialRequests" rows="2"></textarea>
+              </mat-form-field>
+            </div>
+
+            <div class="step-actions">
+              <button mat-stroked-button (click)="stepper.previous()">Retour</button>
+              <button
+                mat-flat-button
+                color="primary"
+                [disabled]="customerFormGroup.invalid"
+                (click)="stepper.next()"
+                class="next-btn"
+              >
+                Vérifier <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- Étape 4: Confirmation -->
+        <mat-step label="Confirmation">
+          <div class="step-content confirmation-step">
+            <h3>Vérification</h3>
+            <p class="step-subtitle">Veuillez vérifier les détails avant de confirmer.</p>
+
+            <div class="ticket-summary">
+              <div class="ticket-header">
+                <span class="ticket-label">RÉSERVATION</span>
+                <span class="ticket-id">#PENDING</span>
+              </div>
+
+              <div class="ticket-body">
+                <div class="ticket-row">
+                  <div class="ticket-item">
+                    <span class="label">Restaurant</span>
+                    <span class="value">{{ restaurant()?.name }}</span>
+                  </div>
+                  <div class="ticket-item right">
+                    <span class="label">Convives</span>
+                    <span class="value"
+                      >{{ customerFormGroup.get('numberOfGuests')?.value }} pers.</span
+                    >
+                  </div>
+                </div>
+
+                <div class="ticket-divider"></div>
+
+                <div class="ticket-row">
+                  <div class="ticket-item">
+                    <span class="label">Date</span>
+                    <span class="value">{{ selectedDate() | date: 'dd MMM yyyy' }}</span>
+                  </div>
+                  <div class="ticket-item right">
+                    <span class="label">Heure</span>
+                    <span class="value">{{ selectedTime() }}</span>
+                  </div>
+                </div>
+
+                <div class="ticket-divider"></div>
+
+                <div class="ticket-item full">
+                  <span class="label">Au nom de</span>
+                  <span class="value">{{ customerFormGroup.get('customerName')?.value }}</span>
+                  <span class="sub-value">{{ customerFormGroup.get('customerEmail')?.value }}</span>
+                </div>
+              </div>
+
+              <div class="ticket-footer">
+                <div class="ticket-hole"></div>
+                <div class="ticket-hole right"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button mat-stroked-button (click)="stepper.previous()">Retour</button>
+            <button
+              mat-raised-button
+              color="primary"
+              [disabled]="isSubmitting()"
+              (click)="submitReservation()"
+              class="confirm-btn"
+            >
+              @if (isSubmitting()) {
+                Validation...
+              } @else {
+                Confirmer la réservation
+              }
+            </button>
+          </div>
+        </mat-step>
+      </mat-stepper>
+    </div>
+  } @else {
+    <div class="loading-state">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Préparation de votre expérience...</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,11 @@
+<div class="toast-card" [ngClass]="'type-' + type">
+  <div class="icon-wrapper">
+    <mat-icon>{{ getIcon() }}</mat-icon>
+  </div>
+  <div class="toast-content">
+    <span class="message">{{ message }}</span>
+  </div>
+  <button mat-icon-button (click)="dismiss()" class="close-btn">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

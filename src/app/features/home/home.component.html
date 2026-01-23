@@ -1,0 +1,116 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+      <h1 class="hero-title">Gwa Douman</h1>
+      <p class="hero-subtitle">
+        L'art de la cuisine malienne<br />dans une ambiance authentique
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button class="cta-button primary-cta" (click)="makeReservation()">
+          <mat-icon>calendar_today</mat-icon>
+          Réserver une table
+        </button>
+        <button mat-stroked-button class="cta-button secondary-cta" (click)="scrollToRestaurant()">
+          <mat-icon>restaurant_menu</mat-icon>
+          Découvrir le menu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restaurant Info Section -->
+  <section class="restaurant-info" #restaurantSection data-aos="fade-up" data-aos-delay="200">
+    <div class="container dual-panel">
+      <!-- Left Panel: Text -->
+      <div class="info-content">
+        <div class="section-badge">Notre Histoire</div>
+        <h2>Une tradition d'excellence</h2>
+        <p class="description">
+          Situé au cœur de Bamako, Gwa Douman célèbre la gastronomie malienne avec passion. Notre
+          chef sélectionne chaque matin les meilleurs produits frais du marché pour vous offrir une
+          expérience culinaire inoubliable.
+        </p>
+
+        <div class="info-details">
+          @if (restaurant()) {
+            <div class="detail-row">
+              <mat-icon>location_on</mat-icon>
+              <div>
+                <strong>Adresse</strong>
+                <span>{{ restaurant()?.address }}</span>
+              </div>
+            </div>
+            <div class="detail-row">
+              <mat-icon>phone</mat-icon>
+              <div>
+                <strong>Réservations</strong>
+                <span>{{ restaurant()?.phone }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Panel: Visual Placeholder (Map/Image) -->
+      <div class="info-visual">
+        <div class="visual-card">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-value">{{ restaurant()?.capacity || 40 }}</span>
+              <span class="stat-label">Couverts</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ restaurant()?.numberOfTables || 12 }}</span>
+              <span class="stat-label">Tables</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">4.9</span>
+              <span class="stat-label">Note Avis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Categories Section -->
+  <app-home-menu data-aos="fade-up" data-aos-delay="200"></app-home-menu>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>L'Expérience</h2>
+        <p>Plus qu'un repas, un moment de partage</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="icon-wrapper">
+            <mat-icon>restaurant</mat-icon>
+          </div>
+          <h3>Fait Maison</h3>
+          <p>Une cuisine 100% maison élaborée sur place avec des produits bruts de qualité.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="icon-wrapper">
+            <mat-icon>wine_bar</mat-icon>
+          </div>
+          <h3>Cave d'Exception</h3>
+          <p>Une sélection rigoureuse de vins de propriétaires pour accompagner vos mets.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="icon-wrapper">
+            <mat-icon>volunteer_activism</mat-icon>
+          </div>
+          <h3>Service Attentionné</h3>
+          <p>Une équipe dévouée pour vous faire passer un moment agréable et chaleureux.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

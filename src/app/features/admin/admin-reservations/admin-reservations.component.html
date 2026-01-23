@@ -1,0 +1,170 @@
+<div class="admin-page">
+  <div class="container">
+    <header class="page-header">
+      <div class="header-content">
+        <h1>Gestion des Réservations</h1>
+        <p>Suivez et gérez les demandes de réservation de vos clients.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" routerLink="/admin">
+          <mat-icon>arrow_back</mat-icon>
+          Retour
+        </button>
+      </div>
+    </header>
+
+    <div class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <mat-icon>event_note</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalReservations() }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <mat-icon>hourglass_empty</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ pendingReservations() }}</span>
+          <span class="stat-label">En attente</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon confirmed">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ confirmedReservations() }}</span>
+          <span class="stat-label">Confirmées</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="card-header-row">
+        <h2>Liste des réservations</h2>
+
+        <div class="filters">
+          <mat-form-field appearance="outline" class="status-filter">
+            <mat-label>Filtrer par statut</mat-label>
+            <mat-select [(value)]="selectedStatus" (selectionChange)="onStatusFilterChange()">
+              <mat-option value="">Tous les statuts</mat-option>
+              <mat-option value="pending">En attente</mat-option>
+              <mat-option value="confirmed">Confirmées</mat-option>
+              <mat-option value="cancelled">Annulées</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      @if (isLoading()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Chargement des réservations...</p>
+        </div>
+      } @else if (filteredReservations().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">
+            <mat-icon>event_busy</mat-icon>
+          </div>
+          <h3>Aucune réservation</h3>
+          <p>Aucune réservation ne correspond à vos critères de recherche.</p>
+        </div>
+      } @else {
+        <div class="table-container">
+          <table mat-table [dataSource]="filteredReservations()" class="modern-table">
+            <!-- Client Column -->
+            <ng-container matColumnDef="customer">
+              <th mat-header-cell *matHeaderCellDef>Client</th>
+              <td mat-cell *matCellDef="let reservation">
+                <div class="client-cell">
+                  <div class="avatar-placeholder">
+                    {{ reservation.customerName.charAt(0).toUpperCase() }}
+                  </div>
+                  <div class="client-info">
+                    <span class="client-name">{{ reservation.customerName }}</span>
+                    <span class="client-contact">{{ reservation.customerPhone }}</span>
+                  </div>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Date Column -->
+            <ng-container matColumnDef="datetime">
+              <th mat-header-cell *matHeaderCellDef>Date & Heure</th>
+              <td mat-cell *matCellDef="let reservation">
+                <div class="datetime-cell">
+                  <span class="date">{{ formatDate(reservation.date) }}</span>
+                  <span class="time">{{ reservation.time }}</span>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Guests Column -->
+            <ng-container matColumnDef="guests">
+              <th mat-header-cell *matHeaderCellDef>Couverts</th>
+              <td mat-cell *matCellDef="let reservation">
+                <div class="guests-badge">
+                  <mat-icon>people</mat-icon>
+                  <span>{{ reservation.numberOfGuests }}</span>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Status Column -->
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Statut</th>
+              <td mat-cell *matCellDef="let reservation">
+                <span class="status-badge" [class]="reservation.status">
+                  {{ getStatusLabel(reservation.status) }}
+                </span>
+              </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let reservation">
+                <div class="actions-cell">
+                  @if (reservation.status === 'pending') {
+                    <button
+                      class="action-btn confirm"
+                      (click)="confirmReservation(reservation.id)"
+                      matTooltip="Confirmer"
+                    >
+                      <mat-icon>check</mat-icon>
+                    </button>
+                  }
+                  @if (reservation.status !== 'cancelled') {
+                    <button
+                      class="action-btn cancel"
+                      (click)="cancelReservation(reservation.id)"
+                      matTooltip="Annuler"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  }
+                  <button
+                    class="action-btn details"
+                    (click)="viewDetails(reservation)"
+                    matTooltip="Détails"
+                  >
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns" class="table-row"></tr>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="container">
+  <header class="page-header">
+    <h1>Restaurants Disponibles</h1>
+    <p>Découvrez nos restaurants partenaires et réservez votre table</p>
+  </header>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Chargement des restaurants...</p>
+    </div>
+  }
+
+  @if (!isLoading()) {
+    <div class="restaurants-grid">
+      @for (restaurant of restaurants(); track restaurant.id) {
+        <div class="restaurant-card" (click)="viewRestaurant(restaurant.id!)">
+          <div class="restaurant-info">
+            <h3>{{ restaurant.name }}</h3>
+            <p class="description">{{ restaurant.description }}</p>
+            <div class="details">
+              <p><strong>Adresse:</strong> {{ restaurant.address }}</p>
+              <p><strong>Téléphone:</strong> {{ restaurant.phone }}</p>
+              <p><strong>Capacité:</strong> {{ restaurant.capacity }} personnes</p>
+            </div>
+            <div class="status" [class.active]="restaurant.isActive">
+              {{ restaurant.isActive ? 'Ouvert' : 'Fermé' }}
+            </div>
+          </div>
+          <div class="actions">
+            <button
+              class="btn-primary"
+              [disabled]="!restaurant.isActive"
+              (click)="bookRestaurant(restaurant.id!, $event)"
+            >
+              Réserver une table
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!isLoading() && restaurants().length === 0) {
+    <div class="empty-state">
+      <h3>Aucun restaurant disponible</h3>
+      <p>Il n'y a actuellement aucun restaurant disponible pour les réservations.</p>
+    </div>
+  }
+</div>

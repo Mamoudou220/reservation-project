@@ -1,0 +1,167 @@
+<div class="auth-layout">
+  <!-- Section gauche : Image/Branding -->
+  <div class="auth-branding">
+    <div class="branding-content">
+      <h1>Rejoignez<br />l'Aventure</h1>
+      <p>Créez votre compte pour réserver vos tables préférées.</p>
+    </div>
+    <div class="overlay"></div>
+  </div>
+
+  <!-- Section droite : Formulaire -->
+  <div class="auth-form-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">👤</div>
+        <h2>Inscription</h2>
+        <p>Commencez votre expérience dès maintenant.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <!-- Nom / Prénom Row -->
+        <div class="form-row">
+          <div class="form-group half">
+            <label for="firstName">Prénom</label>
+            <div class="input-wrapper">
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                placeholder="Ex: Jean"
+                [class.error]="
+                  registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched
+                "
+              />
+            </div>
+            <span
+              class="error-hint"
+              *ngIf="
+                registerForm.get('firstName')?.hasError('required') &&
+                registerForm.get('firstName')?.touched
+              "
+            >
+              Requis
+            </span>
+          </div>
+
+          <div class="form-group half">
+            <label for="lastName">Nom</label>
+            <div class="input-wrapper">
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                placeholder="Ex: Dupont"
+                [class.error]="
+                  registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched
+                "
+              />
+            </div>
+            <span
+              class="error-hint"
+              *ngIf="
+                registerForm.get('lastName')?.hasError('required') &&
+                registerForm.get('lastName')?.touched
+              "
+            >
+              Requis
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <mat-icon class="input-icon">email</mat-icon>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="votre@email.com"
+              [class.error]="
+                registerForm.get('email')?.invalid && registerForm.get('email')?.touched
+              "
+            />
+          </div>
+          <span
+            class="error-hint"
+            *ngIf="
+              registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched
+            "
+          >
+            L'email est requis
+          </span>
+          <span
+            class="error-hint"
+            *ngIf="
+              registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched
+            "
+          >
+            Format invalide
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <div class="input-wrapper">
+            <mat-icon class="input-icon">lock</mat-icon>
+            <input
+              id="password"
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              placeholder="Minimum 6 caractères"
+              [class.error]="
+                registerForm.get('password')?.invalid && registerForm.get('password')?.touched
+              "
+            />
+            <button type="button" class="visibility-toggle" (click)="hidePassword = !hidePassword">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </div>
+          <span
+            class="error-hint"
+            *ngIf="
+              registerForm.get('password')?.hasError('required') &&
+              registerForm.get('password')?.touched
+            "
+          >
+            Requis
+          </span>
+          <span
+            class="error-hint"
+            *ngIf="
+              registerForm.get('password')?.hasError('minlength') &&
+              registerForm.get('password')?.touched
+            "
+          >
+            Min. 6 caractères
+          </span>
+        </div>
+
+        <div class="error-alert" *ngIf="errorMessage()">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage() }}</span>
+        </div>
+
+        <div class="success-alert" *ngIf="successMessage()">
+          <mat-icon>check_circle_outline</mat-icon>
+          <span>{{ successMessage() }}</span>
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="registerForm.invalid || isLoading()"
+          [class.loading]="isLoading()"
+        >
+          <span *ngIf="!isLoading()">Créer mon compte</span>
+          <mat-spinner diameter="20" *ngIf="isLoading()"></mat-spinner>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Déjà un compte ? <a routerLink="/auth/login">Connectez-vous</a></p>
+      </div>
+    </div>
+  </div>
+</div>

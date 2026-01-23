@@ -1,0 +1,143 @@
+<div class="container">
+  <header class="dashboard-header">
+    <div class="welcome">
+      <h1>Tableau de bord Admin</h1>
+      <p>Bienvenue, {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}</p>
+    </div>
+    <button class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Déconnexion
+    </button>
+  </header>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Chargement des données...</p>
+    </div>
+  } @else {
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <mat-icon>store</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ totalRestaurants() }}</h3>
+          <p>Restaurants</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ activeRestaurants() }}</h3>
+          <p>Actifs</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <mat-icon>event</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ totalReservations() }}</h3>
+          <p>Réservations</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <mat-icon>pending_actions</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ pendingReservations() }}</h3>
+          <p>En attente</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Cards -->
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-icon">
+          <mat-icon>restaurant</mat-icon>
+        </div>
+        <h3>Gérer les Restaurants</h3>
+        <p>Ajoutez, modifiez ou suspendez vos établissements en toute simplicité.</p>
+        <a routerLink="/admin/restaurants" class="btn-primary">Accéder aux restaurants</a>
+      </div>
+
+      <div class="action-card">
+        <div class="action-icon">
+          <mat-icon>book_online</mat-icon>
+        </div>
+        <h3>Gérer les Réservations</h3>
+        <p>Suivez les demandes, confirmez les réservations et gérez le planning.</p>
+        <a routerLink="/admin/reservations" class="btn-primary">Voir les réservations</a>
+      </div>
+
+      <div class="action-card">
+        <div class="action-icon">
+          <mat-icon>restaurant_menu</mat-icon>
+        </div>
+        <h3>Gérer les Plats</h3>
+        <p>Mettez à jour votre menu, ajoutez des plats et gérez les catégories.</p>
+        <a routerLink="/admin/dishes" class="btn-primary">Gérer le menu</a>
+      </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="recent-activity">
+      <h2>Activité récente</h2>
+      @if (recentReservations().length > 0) {
+        <div class="activity-list">
+          @for (reservation of recentReservations(); track reservation.id) {
+            <div class="activity-item">
+              <div class="activity-icon">
+                @switch (reservation.status) {
+                  @case ('confirmed') {
+                    <mat-icon>check_circle_outline</mat-icon>
+                  }
+                  @case ('pending') {
+                    <mat-icon>hourglass_empty</mat-icon>
+                  }
+                  @case ('cancelled') {
+                    <mat-icon>highlight_off</mat-icon>
+                  }
+                }
+              </div>
+              <div class="activity-content">
+                <div class="activity-header">
+                  <span class="client-name">{{
+                    reservation.customerName || 'Client ID: ' + reservation.userId
+                  }}</span>
+                  <div class="activity-status">
+                    <span class="status-badge status-{{ reservation.status }}">
+                      {{ getStatusLabel(reservation.status) }}
+                    </span>
+                  </div>
+                </div>
+                <p class="activity-details">
+                  {{ getRestaurantName(reservation.restaurantId) }} •
+                  {{ reservation.numberOfGuests }} personnes
+                </p>
+                <div class="activity-date">
+                  <mat-icon style="font-size: 16px; width: 16px; height: 16px">schedule</mat-icon>
+                  {{ formatReservationDate(reservation.date) }} à {{ reservation.time }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="no-activity">
+          <mat-icon>history_toggle_off</mat-icon>
+          <p>Aucune activité récente à afficher</p>
+        </div>
+      }
+    </div>
+  }
+</div>
